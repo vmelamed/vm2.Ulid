@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.5.2-preview.2 - 2026-12-01
+
+### Internal
+
+- add comment to D.P.p.
+
 ## v5.5.2-preview.1 - 2026-12-01
 
 ### Internal
