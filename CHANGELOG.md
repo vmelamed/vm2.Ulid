@@ -16,8 +16,8 @@
 
 ### Internal
 
-- promote to stable v5.5.0 [skip ci]
-- update changelog for v5.5.0 [skip ci]
+- promote to stable v5.5.0
+- update changelog for v5.5.0
 
 ## v5.5.0 - 2026-10-15
 
@@ -111,8 +111,8 @@ See prereleases below.
 
 ### Internal
 
-- promote to stable v5.4.2 [skip ci]
-- update changelog for v5.4.2 [skip ci]
+- promote to stable v5.4.2
+- update changelog for v5.4.2
 - diff-shared
 
 ## v5.4.2 - 2026-10-03
@@ -139,8 +139,8 @@ See prereleases below.
 
 ### Internal
 
-- promote to stable v5.4.1 [skip ci]
-- update changelog for v5.4.1 [skip ci]
+- promote to stable v5.4.1
+- update changelog for v5.4.1
 - sync with diff-shared
 
 ## v5.4.1 - 2026-09-21
@@ -167,8 +167,8 @@ See prereleases below.
 
 ### Internal
 
-- promote to stable v5.4.0 [skip ci]
-- update changelog for v5.4.0 [skip ci]
+- promote to stable v5.4.0
+- update changelog for v5.4.0
 
 ## v5.4.0 - 2026-09-20
 
@@ -199,22 +199,22 @@ See prereleases below.
 - update dependencies, temp. work with big-bang branch of DevOps, added SPDX, diff-shared updates
 - temporarily list every project individually in BUILD_PROJECTS
 - temporarily allow manual Prerelease dispatch from big-bang
-- update changelog for v5.3.0-preview.1 [skip ci]
-- update changelog for v5.3.0-preview.2 [skip ci]
-- update changelog for v5.3.0-preview.3 [skip ci]
-- update changelog for v5.3.0-preview.4 [skip ci]
-- update changelog for v5.3.0-preview.5 [skip ci]
+- update changelog for v5.3.0-preview.1
+- update changelog for v5.3.0-preview.2
+- update changelog for v5.3.0-preview.3
+- update changelog for v5.3.0-preview.4
+- update changelog for v5.3.0-preview.5
 - drop ARTIFACTS_PATH from Prerelease.yaml's own download/publish job
-- update changelog for v5.3.0-preview.6 [skip ci]
+- update changelog for v5.3.0-preview.6
 - Prerelease.yaml shrinks to gather-params + one call to _prerelease.yaml
-- update changelog for v5.3.0-preview.7 [skip ci]
-- update changelog for v5.3.0-preview.8 [skip ci]
-- update changelog for v5.3.0-preview.9 [skip ci]
-- update changelog for v5.3.0 [skip ci]
+- update changelog for v5.3.0-preview.7
+- update changelog for v5.3.0-preview.8
+- update changelog for v5.3.0-preview.9
+- update changelog for v5.3.0
 - ref the main branch instead of the temp. test branch when using actions and callable scripts
 - remove target-framework input from RefreshLockFiles workflow
 - diff-shared
-- remove duplicate file header template from .editorconfig [skip ci]
+- remove duplicate file header template from .editorconfig
 - synced with diff-shared
 - update CI and workflow documentation for quoting GitHub Actions expressions and using arguments arrays
 
@@ -308,15 +308,15 @@ DevOps changes only.
 
 ### Internal
 
-- promote to stable 5.2.2-preview.11 [skip ci]
-- promote to stable 5.2.2-preview.011 [skip ci]
-- promote to stable 5.2.2-preview.011 [skip ci]
+- promote to stable 5.2.2-preview.11
+- promote to stable 5.2.2-preview.011
+- promote to stable 5.2.2-preview.011
 
 ## v5.2.2-preview.10 - 2026-08-03
 
 ### Internal
 
-- promote to stable 5.2.2-preview.10 [skip ci]
+- promote to stable 5.2.2-preview.10
 
 ## v5.2.2-preview.9 - 2026-08-03
 
@@ -329,7 +329,7 @@ DevOps changes only.
 
 ### Internal
 
-- promote to stable 'v5.2.2-preview.8' [skip ci]
+- promote to stable 'v5.2.2-preview.8'
 
 ## v5.2.2-preview.7 - 2026-08-02
 
@@ -371,16 +371,16 @@ DevOps changes only.
 
 ### Fixed
 
-- clarify implicit usings in conventions for consistency [skip ci]
+- clarify implicit usings in conventions for consistency
 
 ### Internal
 
-- change `.github/copilot-instructions.md` to refer to both `CONVENTIONS.md` AND to `../CLAUDE.md` [skip ci]
-- update changelog for v5.2.1 [skip ci]
-- update Copilot instructions header to reflect correct package name [skip ci]
-- enhance conventions for instance and extension methods [skip ci]
-- update conventions to include interface honesty and AI co-authorship guidelines [skip ci]
-- enhance conventions for AI coding assistants and testing requirements [skip ci]
+- change `.github/copilot-instructions.md` to refer to both `CONVENTIONS.md` AND to `../CLAUDE.md`
+- update changelog for v5.2.1
+- update Copilot instructions header to reflect correct package name
+- enhance conventions for instance and extension methods
+- update conventions to include interface honesty and AI co-authorship guidelines
+- enhance conventions for AI coding assistants and testing requirements
 - Update SDK and package versions across the project
 - update package versions for System.CommandLine, CodeCoverage, and NSubstitute
 - update NuGet server configuration and username in workflows; bump vm2.TestUtilities version to 2.1.4
@@ -394,7 +394,7 @@ See prereleases below.
 
 ### Fixed
 
-- update conventions for async handling and error management [skip ci]
+- update conventions for async handling and error management
 - remove unnecessary nullability annotations for string parameters
 - update timestamp provider description for clarity and consistency
 
@@ -426,7 +426,7 @@ See prereleases below.
 
 ### Internal
 
-- sync, no code changes [skip ci]
+- sync, no code changes
 - Bump the minor-and-patch group with 2 updates
 - update dependencies; copilot-instructions
 - rename
@@ -438,8 +438,8 @@ See prereleases below.
 
 ### Internal
 
-- promote to stable v5.2.0 [skip ci]
-- update changelog for v5.2.0 [skip ci]
+- promote to stable v5.2.0
+- update changelog for v5.2.0
 - update cache-pattern description for clarity
 
 ## v5.2.0 - 2026-06-11
@@ -450,13 +450,13 @@ See prereleases below.
 
 ### Internal
 
-- changed comments and UI for clarity [skip ci]
+- changed comments and UI for clarity
 
 ## v5.2.0-preview.1 - 2026-06-11
 
 ### Added
 
-- add workflow to rebuild benchmark history [skip ci]
+- add workflow to rebuild benchmark history
 - update RebuildBenchmarkHistory.yaml with improved comments and remove unused matrix strategy
 
 ### Fixed
@@ -473,8 +473,8 @@ See prereleases below.
 
 ### Internal
 
-- promote to stable v5.1.0 [skip ci]
-- update changelog for v5.1.0 [skip ci]
+- promote to stable v5.1.0
+- update changelog for v5.1.0
 - update dependencies
 - update Microsoft packages to version 10.0.9 in packages.lock.json
 - update vm2.TestUtilities to version 2.1.1
@@ -491,12 +491,12 @@ See prereleases below.
 
 ### Added
 
-- add max generation collection thresholds to CI environment variables [skip ci]
+- add max generation collection thresholds to CI environment variables
 
 ### Internal
 
-- promote to stable v5.0.1 [skip ci]
-- update changelog for v5.0.1 [skip ci]
+- promote to stable v5.0.1
+- update changelog for v5.0.1
 - Bump the minor-and-patch group with 1 update
 - enhance parameter validation in UlidConverter and Ulid constructors
 - update vm2.TestUtilities to version 2.1.0
@@ -518,13 +518,13 @@ See prereleases below.
 
 ### Fixed
 
-- update .gitattributes to clarify line ending normalization for .cs files [skip ci]
-- streamline the dev. environment for multi-OS/multi-IDE and for consistent configuration of AI [skip ci]
+- update .gitattributes to clarify line ending normalization for .cs files
+- streamline the dev. environment for multi-OS/multi-IDE and for consistent configuration of AI
 
 ### Internal
 
-- promote to stable v5.0.0 [skip ci]
-- update changelog for v5.0.0 [skip ci]
+- promote to stable v5.0.0
+- update changelog for v5.0.0
 
 ## v5.0.0 - 2026-05-29
 
@@ -595,14 +595,14 @@ See prereleases below.
 
 ### Added
 
-- add telemetry opt-out and first-time experience skip for .NET CLI [skip ci]
+- add telemetry opt-out and first-time experience skip for .NET CLI
 - add NSubstitute package references for testing
 
 ### Internal
 
-- promote to stable v3.1.1 [skip ci]
-- update changelog for v3.1.1 [skip ci]
-- sync with diff-shared [skip ci]
+- promote to stable v3.1.1
+- update changelog for v3.1.1
+- sync with diff-shared
 - update dependencies
 - update package versions to 10.0.8 and improve auto-merge workflow documentation
 - update permissions for refresh lockfiles workflow
@@ -639,7 +639,7 @@ See prereleases below.
 
 ### Internal
 
-- clean-up changelog formatting [skip ci]
+- clean-up changelog formatting
 
 ## v3.1.1-preview.3 - 2026-04-22
 
@@ -651,15 +651,15 @@ See prereleases below.
 
 ### Internal
 
-- add shared conventions document for vm2 packages and claude [skip ci]
+- add shared conventions document for vm2 packages and claude
 - diff-shared
-- update changelog for v3.1.1-preview.1 [skip ci]
+- update changelog for v3.1.1-preview.1
 
 ## v3.1.1-preview.1 - 2026-04-22
 
 ### Internal
 
-- add shared conventions document for vm2 packages and claude [skip ci]
+- add shared conventions document for vm2 packages and claude
 - diff-shared
 
 ## v3.1.1-preview.2 - 2026-04-22
@@ -753,7 +753,7 @@ See prereleases below.
 ### Internal
 
 - curate changelog for v2.0.1-preview.1 through v3.0.0
-- update changelog for v3.0.1 [skip ci]
+- update changelog for v3.0.1
 
 ## v3.0.1-preview.1 - 2026-04-10
 
