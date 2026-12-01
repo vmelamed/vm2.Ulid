@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.5.1-preview.4 - 2026-12-01
+
+### Internal
+
+- diff-shared
+- update CLOUDE.md
+- diff-shared
+- refresh NuGet lock files
+
 ## v5.5.1-preview.3 - 2026-10-25
 
 ### Fixed
