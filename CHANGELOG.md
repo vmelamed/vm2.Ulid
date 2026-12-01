@@ -1,5 +1,9 @@
 # Changelog
 
+## v5.5.1 - 2026-12-01
+
+See prereleases below.
+
 ## v5.5.1-preview.5 - 2026-12-01
 
 ### Internal
