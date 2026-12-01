@@ -1,5 +1,17 @@
 # Changelog
 
+## v5.5.1-preview.5 - 2026-12-01
+
+### Internal
+
+- diff-share
+- refresh NuGet lock files
+- diff-share
+- refresh NuGet lock files
+- diff-share
+- refresh NuGet lock files
+- diff-share
+
 ## v5.5.1-preview.4 - 2026-12-01
 
 ### Internal
