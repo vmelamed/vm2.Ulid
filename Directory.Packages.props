@@ -38,6 +38,7 @@
     <!-- ===>>> end shared content -->
 
     <ItemGroup Label="Repository Specific">
+        <!-- ADD THE VERSIONS OF THE REPOSITORY SPECIFIC PACKAGES HERE: -->
         <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     </ItemGroup>
 </Project>
