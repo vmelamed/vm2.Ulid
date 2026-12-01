@@ -103,11 +103,11 @@ env:
 # <<<=== begin shared content
 jobs:
   prerun-ci:
+    # Collects CI parameters from repo environment variables ('env'), variables, and workflow_dispatch inputs,
+    # and exposes them as step outputs for the next "Run CI" job.
     name: Prerun-CI
-    # Collects CI parameters from repo env, repository vars, and workflow_dispatch inputs,
-    # and exposes them as step outputs for the pre-run-ci job.
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
-    runs-on: ubuntu-latest # in this workflow the runner doesn't matter - we're just preparing the inputs for the next workload(s).
+    # In this job the runner doesn't matter - we're just preparing the inputs for the next workload(s).
+    runs-on: ubuntu-latest
     permissions:
       pull-requests: read
     env:
@@ -162,17 +162,19 @@ jobs:
     name: "Run CI"
     needs:
       - prerun-ci
-    if: ${{ needs.prerun-ci.outputs.skip-push != 'true' }}
-    uses: vmelamed/vm2.DevOps/.github/workflows/_ci.yaml@main
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       BENCHER_API_TOKEN: ${{ secrets.BENCHER_API_TOKEN }}
       REPORTGENERATOR_LICENSE: ${{ secrets.REPORTGENERATOR_LICENSE }}
     permissions:
-      contents: read # Required to checkout the code
-      packages: read # Required to restore GitHub Packages NuGet packages
-      pull-requests: write # Required to comment on PRs
-      checks: write # Required to create GitHub Checks
+      contents: read        # Needs to checkout the code
+      packages: read        # Needs to restore NuGet packages from GitHub Packages
+      pull-requests: write  # Needs to comment on PRs
+      checks: write         # Needs to create GitHub Checks
+    # don't run CI on push events when skip-push is true - there is a PR that is already running CI.
+    if: ${{ needs.prerun-ci.outputs.skip-push != 'true' }}
+    # This is where most of the work is done: restore, build, test, benchmark, and package.
+    uses: vmelamed/vm2.DevOps/.github/workflows/_ci.yaml@main
     with:
       build-projects: ${{ needs.prerun-ci.outputs.build-projects }}
       test-projects: ${{ needs.prerun-ci.outputs.test-projects }}
@@ -193,10 +195,14 @@ jobs:
       skip-packages: ${{ needs.prerun-ci.outputs.skip-packages == 'true' }}
 
   # Gate job: single required status check for branch protection.
-  # Replaces per-job required checks that break with reusable workflows + matrix (check names include
-  # workflow prefix, matrix params, inner job names, and event suffixes that are impossible to predict).
+  # Replaces per-job required checks that break with reusable workflows + matrix.
+  # Check names include workflow prefix, matrix params, inner job names, and event suffixes that are impossible to predict.
   postrun-ci:
-    name: Postrun-CI
+    # Only the pull_request run may (and workflow_dispatch) report the required check 'Postrun-CI'. On a branch with an
+    # open PR, the push run skips CI (prerun-ci's de-dupe), and its quick success would otherwise satisfy the ruleset
+    # before the PR run has finished: the ruleset matches checks by name, and a skipped job would count as passing too,
+    # so a different name is the only way out. setup-repo.sh registers the final "|| '<name>'" literal as the check.
+    name: ${{ github.event_name == 'push' && 'Postrun-CI (push)' || 'Postrun-CI' }}
     needs:
       - prerun-ci
       - run-ci
@@ -220,34 +226,39 @@ jobs:
 
           declare -x success
           declare -x failure
+          declare -x err_logic_error
+          declare -x err_unexpected_error
+          declare -x err_argument_type
 
-          if [[ $prerun_ci_result == "failure" || $prerun_ci_result == "cancelled" ]]; then
-              exit_with_error -ec "$failure" -ns "CI pipeline pre-run (arguments gathering and preparation) failed or was cancelled: $prerun_ci_result."
-          fi
+          is_boolean $skip_build      || bug "$err_argument_type" "The value of '\$skip_build' is required to be 'true' or 'false' (provided '$skip_build')."
+          is_boolean $skip_tests      || bug "$err_argument_type" "The value of '\$skip_tests' is required to be 'true' or 'false' (provided '$skip_tests')."
+          is_boolean $skip_benchmarks || bug "$err_argument_type" "The value of '\$skip_benchmarks' is required to be 'true' or 'false' (provided '$skip_benchmarks')."
+          is_boolean $skip_packages   || bug "$err_argument_type" "The value of '\$skip_packages' is required to be 'true' or 'false' (provided '$skip_packages')."
+                                      exit_if_has_bugs
 
-          if [[ $run_ci_result == "skipped" ]]; then
-              warning "CI was skipped (push to non-main branch with open PR). Prerelease will not be triggered." \
-                      "CI skipped (prerun-ci: $prerun_ci_result, run-ci: skipped)"
-          elif [[ $run_ci_result == "failure" || $run_ci_result == "cancelled" ]]; then
-              exit_with_error -ec "$failure" -ns "CI pipeline run failed or was cancelled: $run_ci_result."
-          else
-              info "CI completed (prerun-ci: $prerun_ci_result, run-ci: $run_ci_result)"
-          fi
+          case $prerun_ci_result in
+              success )   ;;
+              failure )   exit_with_error "$failure" "The 'Prerun-CI' job of the CI pipeline failed." -ns ;;
+              cancelled ) exit_with_error "$failure" "The 'Prerun-CI' job of the CI pipeline was cancelled." -ns ;;
+              skipped )   exit_with_bug   "$err_logic_error" "The 'Prerun-CI' job was skipped. Check its 'if:' condition and its 'needs:'." ;;
+              * )         exit_with_bug   "$err_unexpected_error" "Unexpected result '$prerun_ci_result' of the 'Prerun-CI' job: GitHub may have added a new job result." ;;
+          esac
+          case $run_ci_result in
+              success )   ;;
+              failure )   exit_with_error "$failure" "The 'Run CI' job failed." -ns ;;
+              cancelled ) exit_with_error "$failure" "The 'Run CI' job was cancelled." -ns ;;
+              skipped )   warning         "The 'Run CI' job run was skipped: this is a push to a branch with an open PR, and the PR's run does the CI." ;;
+              * )         exit_with_bug   "$err_unexpected_error" "Unexpected result '$run_ci_result' of the 'Run CI' job: GitHub may have added a new job result." ;;
+          esac
 
-          rc=$success
+          declare rc=$success
 
-          [[ $skip_build == true ]] &&
-              warning "Building the code was skipped. The CI workflow is intentionally marked as failed to save time. Use this option only for testing non-build CI jobs faster." &&
-              rc=$failure
-          [[ $skip_tests == true ]] &&
-              warning "Tests were skipped. The CI workflow is intentionally marked as failed to save time. Use this option only for testing non-test CI jobs faster." &&
-              rc=$failure
-          [[ $skip_benchmarks == true ]] &&
-              warning "Benchmarks were skipped. The CI workflow is intentionally marked as failed to save time. Use this option only for testing non-benchmark CI jobs faster." &&
-              rc=$failure
-          [[ $skip_packages == true ]] &&
-              warning "Building packages was skipped. The CI workflow is intentionally marked as failed to save time. Use this option only for testing non-package CI jobs faster." &&
-              rc=$failure
+          $skip_build      && warning "The builds were skipped on request, so this CI run fails on purpose: a partial run must not pass the required check."     && rc=$failure || true
+          $skip_tests      && warning "The tests were skipped on request, so this CI run fails on purpose: a partial run must not pass the required check."      && rc=$failure || true
+          $skip_benchmarks && warning "The benchmarks were skipped on request, so this CI run fails on purpose: a partial run must not pass the required check." && rc=$failure || true
+          $skip_packages   && warning "The packaging was skipped on request, so this CI run fails on purpose: a partial run must not pass the required check."   && rc=$failure || true
+
+          (( rc != success )) || [[ $run_ci_result != success ]] || info "The CI workflow completed successfully."
 
           exit $rc
 #  ===>>> end shared content

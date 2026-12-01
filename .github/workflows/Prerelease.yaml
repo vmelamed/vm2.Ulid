@@ -56,8 +56,7 @@ jobs:
       ||
       ( github.event_name == 'workflow_run' &&
         github.event.workflow_run.event == 'push' &&
-        github.event.workflow_run.conclusion == 'success' &&
-        !contains(github.event.workflow_run.head_commit.message, '[skip ci]') )
+        github.event.workflow_run.conclusion == 'success' )
     outputs:
       package-projects: ${{ steps.gather-params.outputs.package-projects }}
       preprocessor-symbols: ${{ steps.gather-params.outputs.preprocessor-symbols }}
@@ -148,7 +147,7 @@ jobs:
           gh_reason=$(gh_escape "$REASON")
 
           printf '::notice::Manual release triggered by %s. Reason: %s\n' '${{ github.actor }}' "$gh_reason"
-          printf '## Manual trigger\n\n**By:** %s\n**Reason:** %s\n' '${{ github.actor }}' "$gh_reason" | to_stdout
+          printf '## Manual trigger\n\n**By:** %s\n**Reason:** %s\n' '${{ github.actor }}' "$gh_reason" | tee_stdout
 
   build-prerelease:
     name: Prerelease - package, changelog and tag with prerelease version
@@ -220,8 +219,8 @@ jobs:
 
           set -euo pipefail
 
-          declare -xi err_missing_argument
-          declare -xi err_argument_value
+          declare -x err_missing_argument
+          declare -x err_argument_value
 
           artifacts_dir="packages"
           server_name=$NUGET_SERVER
@@ -246,11 +245,11 @@ jobs:
                   #  - the $NUGET_API_KEY is expected to be provided via secrets.NUGET_API_KEY as is
                   ;;
 
-              * ) exit_with_error -ec "$err_argument_value" -ns "Unsupported NuGet server: $NUGET_SERVER. Supported values: 'nuget', 'github', 'custom URL'."
+              * ) exit_with_error "$err_argument_value" "Unsupported NuGet server: $NUGET_SERVER. Supported values: 'nuget', 'github', 'custom URL'." -ns
                   ;;
           esac
 
-          [[ -n "$NUGET_API_KEY" ]] || exit_with_error -ec "$err_missing_argument" -ns "No API key provided for server '$server_name'"
+          [[ -n "$NUGET_API_KEY" ]] || exit_with_error "$err_missing_argument" "No API key provided for server '$server_name'" -ns
 
           for pkg in "$artifacts_dir"/*.nupkg; do
               trace "Publishing package: $pkg"
