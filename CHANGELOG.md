@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.5.2-preview.1 - 2026-12-01
+
+### Internal
+
+- update .gitignore
+
 ## v5.5.1 - 2026-12-01
 
 See prereleases below.
