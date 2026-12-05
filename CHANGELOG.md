@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.5.2-preview.3 - 2026-12-05
+
+### Fixed
+
+- change AutoMerge.yaml 'on:' from 'pull_request_target' to 'pull_request'
+
 ## v5.5.2-preview.2 - 2026-12-01
 
 ### Internal
