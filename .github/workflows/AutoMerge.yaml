@@ -8,7 +8,7 @@ name: "Auto-merge Update PRs by Dependabot"
 # GitHub will merge the PR once all required status checks pass.
 
 on:
-  pull_request_target:
+  pull_request:
 
 permissions:
   contents: write
