@@ -182,6 +182,7 @@
 
     <ItemGroup>
         <Using Include="System.Collections" />
+        <Using Include="System.Collections.ObjectModel" />
         <Using Include="System.Collections.Concurrent" />
         <Using Include="System.Collections.Immutable" />
         <Using Include="System.Collections.Frozen" />
@@ -191,6 +192,7 @@
         <Using Include="System.Runtime.Serialization" />
         <Using Include="System.Runtime.CompilerServices" />
         <Using Include="System.Linq.Expressions" />
+        <Using Include="System.Reflection" />
         <Using Include="System.Text" />
         <Using Include="System.Text.Json" />
         <Using Include="System.Text.Json.Nodes" />
