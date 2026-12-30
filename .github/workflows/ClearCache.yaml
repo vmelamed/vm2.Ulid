@@ -4,7 +4,7 @@
 name: Clear Caches
 
 # Workflow for manually triggering clearing of caches.
-# This is useful when dependabot updates dependencies but the contents of the cache conflicts with the updates,
+# This is useful when the dependencies change but the contents of the cache conflict with the change,
 # e.g., in packages.lock.json files
 
 on:
